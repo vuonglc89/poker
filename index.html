@@ -210,6 +210,9 @@
   <a href="#loilap">Lỗi lặp</a>
   <a href="#postflop">Post-flop</a>
   <a href="#tamly">Tâm lý</a>
+  <a href="#bankroll">Bankroll</a>
+  <a href="#solver">Solver</a>
+  <a href="#itm">ITM Play</a>
   <a href="#mantra">Mantra</a>
 </nav>
 
@@ -454,6 +457,135 @@
   </section>
 
   <!-- MANTRA -->
+
+  <!-- BANKROLL & LỘ TRÌNH -->
+  <section id="bankroll">
+    <div class="section-title">💰 Bankroll & Lộ Trình</div>
+
+    <div class="card green">
+      <div class="card-title">Quy tắc bankroll (100tr starting)</div>
+      <ul>
+        <li>Min 100 buy-ins cho stake thường xuyên</li>
+        <li>→ Buy-in tối đa nên là <strong style="color:#34d399">500k–1tr/giải</strong></li>
+        <li>Không shot-take quá 5% bankroll vào 1 giải</li>
+        <li>Chỉ move up khi có đủ 100 buy-ins cho stake mới</li>
+      </ul>
+    </div>
+
+    <div class="card blue">
+      <div class="card-title">Giai đoạn 1 — Xây skill (3–6 tháng đầu)</div>
+      <p>Chơi online 200k–500k (PokerStars, GGPoker). Mục tiêu: <strong style="color:#60a5fa">tích lũy 200–300 tournament</strong> để học pattern — không phải kiếm tiền.</p>
+    </div>
+
+    <div class="card blue">
+      <div class="card-title">Giai đoạn 2 — Live tournament VN</div>
+      <p>Daily/weekly ở các CLB với buy-in 500k–2tr. Player pool yếu hơn online → edge cao hơn, nhưng volume thấp → học chậm hơn.</p>
+    </div>
+
+    <div class="card blue">
+      <div class="card-title">Giai đoạn 3 — Nâng stake</div>
+      <p>Chỉ move up khi bankroll đủ 100 buy-ins cho stake mới. Không shot-take khi đang downswing.</p>
+    </div>
+
+    <div class="card yellow">
+      <div class="card-title">Mindset quan trọng nhất khi mới bắt đầu</div>
+      <ul>
+        <li><strong style="color:#fbbf24">Volume > Stakes</strong> — 500 giải 200k tốt hơn 50 giải 2tr về mặt học hỏi</li>
+        <li><strong style="color:#fbbf24">Study = 50% thời gian</strong> — không review hand thì tiến bộ chậm 5–10 lần</li>
+        <li>Đánh giá play bằng <strong style="color:#fbbf24">process</strong>, không phải kết quả</li>
+        <li>Bust AA vs KK = quyết định đúng. Fold nhầm vì sợ = quyết định sai</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SOLVER -->
+  <section id="solver">
+    <div class="section-title">🔧 Dùng Solver Đúng Cách</div>
+
+    <div class="card purple">
+      <div class="card-title">Nên dùng: GTO Wizard (người mới)</div>
+      <p>Web-based, không cần cấu hình, có sẵn solutions cho mọi spot MTT, có chế độ "Train" tương tác. ~$50/tháng. <strong style="color:#a78bfa">Bắt đầu bằng trial miễn phí.</strong></p>
+    </div>
+
+    <div class="card red">
+      <div class="card-title">Sai lầm phổ biến khi dùng solver</div>
+      <p>Mở solver → xem GTO làm gì → nhớ action → áp dụng máy móc. Đây là học vẹt. <strong style="color:#f87171">Không hiểu tại sao = không dùng được trong thực tế.</strong></p>
+    </div>
+
+    <div class="card green">
+      <div class="card-title">Workflow đúng</div>
+      <ul>
+        <li>Chơi xong → mark hand không chắc chắn</li>
+        <li>Input vào solver → xem GTO strategy</li>
+        <li>Hỏi "tại sao?" → nhìn range advantage, equity distribution</li>
+        <li>Tìm pattern áp dụng được nhiều spot — không học từng hand</li>
+      </ul>
+    </div>
+
+    <div class="card blue">
+      <div class="card-title">3 spot ưu tiên học đầu tiên (MTT)</div>
+      <ul>
+        <li><strong style="color:#60a5fa">1. SRP Flop C-bet</strong> — spot xảy ra nhiều nhất</li>
+        <li><strong style="color:#60a5fa">2. 3-bet pot play</strong> — SPR thấp, tree đơn giản, dễ học</li>
+        <li><strong style="color:#60a5fa">3. Push/fold &lt;15BB</strong> — dùng Nash Calculator (ICMIZER)</li>
+      </ul>
+    </div>
+
+    <div class="card yellow">
+      <div class="card-title">Tuần đầu tiên</div>
+      <p>GTO Wizard → Trainer → MTT → 100BB SRP → Flop. Chơi 30 phút/ngày. Sau 1 tuần pattern c-bet sẽ rõ hơn nhiều.</p>
+    </div>
+  </section>
+
+  <!-- ITM PLAY -->
+  <section id="itm">
+    <div class="section-title">🏆 Chơi ITM — Vượt Bẫy Min-Cash</div>
+
+    <div class="card red">
+      <div class="card-title">Tại sao min-cash là vấn đề?</div>
+      <p>Min cash (top 15%) = 1.5x buy-in. Final table = 5–10x. Top 3 = 20–50x. <strong style="color:#f87171">Min-cash liên tục = thua tiền dài hạn</strong> vì không bù được các lần bust trước ITM.</p>
+    </div>
+
+    <div class="card yellow">
+      <div class="card-title">Nguyên nhân min-cash</div>
+      <p>Tight lại khi bubble → fold equity giảm → vào FT với stack ngắn → bust sớm. GTO và ICM đều đồng ý: cần <strong style="color:#fbbf24">aggressive hơn</strong>, không phải tighter, khi ITM với stack trung bình+.</p>
+    </div>
+
+    <div class="card green">
+      <div class="card-title">Framework ITM theo stack</div>
+      <ul>
+        <li><strong style="color:#34d399">&gt;40BB — Bully mode:</strong> Pressure liên tục lên stack trung bình. Họ đang sợ bust → fold range rộng. Steal blinds aggressive.</li>
+        <li><strong style="color:#fbbf24">20–40BB — Selective aggression:</strong> Tránh coin flip vs stack lớn hơn. Nhưng không passive — steal vs stack ngắn. 3-bet shove có EV cao.</li>
+        <li><strong style="color:#f87171">&lt;15BB — Push/fold only:</strong> Dùng Nash chart. Push từ late position trước khi bị blind out. Không chờ AA/KK.</li>
+      </ul>
+    </div>
+
+    <div class="card purple">
+      <div class="card-title">Stack trung bình (20–35BB) ITM — Spot khó nhất</div>
+      <ul>
+        <li>Bị kẹp: stack lớn bully + stack ngắn push → dễ bị động → fold dần → min-cash</li>
+        <li><strong style="color:#a78bfa">Không open too tight</strong> — blinds lớn, miss steal = mất 2–3BB thực</li>
+        <li><strong style="color:#a78bfa">3-bet shove vào open của stack lớn</strong> — họ open rộng, không thể call dễ</li>
+        <li><strong style="color:#a78bfa">Không limp/call</strong> — raise/fold hoặc raise/shove, không có middle ground</li>
+        <li>Range 3-bet shove profitable: any pair, Ax suited, broadway suited, 78s+</li>
+      </ul>
+    </div>
+
+    <div class="card blue">
+      <div class="card-title">3 sai lầm phổ biến khi ITM</div>
+      <ul>
+        <li>Open quá tight vì sợ bust</li>
+        <li>Không 3-bet bluff stack lớn (họ không thể call dễ)</li>
+        <li>Limp/call thay vì raise/fold — worst of both worlds</li>
+      </ul>
+    </div>
+
+    <div class="card green">
+      <div class="card-title">Mindset ITM quan trọng nhất</div>
+      <p>Mục tiêu không phải "sống sót" — mà là <strong style="color:#34d399">"tích lũy chip để win."</strong> Đừng thay đổi gì khi ngồi vị trí 20/100 người còn lại, top 15 ITM. Player chấp nhận bust để lấy chip sẽ có ROI cao hơn player chuyên min-cash.</p>
+    </div>
+  </section>
+
   <section id="mantra">
     <div class="section-title">💜 Mantra</div>
     <div class="mantra">
