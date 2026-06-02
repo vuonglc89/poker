@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poker MTT — Ghi Chú Thi Đấu</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #0f1117;
+    color: #e2e8f0;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, #1a1f2e, #2d1b69);
+    padding: 20px 16px 16px;
+    text-align: center;
+    border-bottom: 2px solid #4f46e5;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  header h1 { font-size: 18px; font-weight: 700; color: #a78bfa; letter-spacing: 1px; }
+  header p { font-size: 12px; color: #64748b; margin-top: 4px; }
+
+  nav {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 12px 16px;
+    background: #141720;
+    border-bottom: 1px solid #1e2535;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav a {
+    flex-shrink: 0;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    background: #1e2535;
+    color: #94a3b8;
+    transition: all 0.2s;
+  }
+  nav a:hover { background: #4f46e5; color: #fff; }
+
+  .container { padding: 16px; max-width: 600px; margin: 0 auto; }
+
+  section { margin-bottom: 24px; }
+
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #4f46e5;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #1e2535;
+  }
+
+  .card {
+    background: #141720;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border-left: 3px solid #374151;
+  }
+  .card.red { border-left-color: #ef4444; }
+  .card.yellow { border-left-color: #f59e0b; }
+  .card.green { border-left-color: #10b981; }
+  .card.purple { border-left-color: #8b5cf6; }
+  .card.blue { border-left-color: #3b82f6; }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .card.red .card-title { color: #f87171; }
+  .card.yellow .card-title { color: #fbbf24; }
+  .card.green .card-title { color: #34d399; }
+  .card.purple .card-title { color: #a78bfa; }
+  .card.blue .card-title { color: #60a5fa; }
+
+  .card p, .card li { font-size: 13px; color: #94a3b8; }
+  .card ul { padding-left: 16px; }
+  .card li { margin-bottom: 4px; }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-right: 4px;
+    margin-bottom: 6px;
+  }
+  .tag-fold { background: #450a0a; color: #fca5a5; }
+  .tag-3bet { background: #1e1b4b; color: #a5b4fc; }
+  .tag-ok { background: #052e16; color: #86efac; }
+
+  .rule-box {
+    background: #0d1117;
+    border: 1px solid #374151;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+  }
+  .rule-box .label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #6b7280;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .rule-box p { font-size: 13px; color: #e2e8f0; }
+
+  .stop-loss {
+    background: linear-gradient(135deg, #450a0a, #1f0f0f);
+    border: 1px solid #ef4444;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+  .stop-loss .number {
+    font-size: 40px;
+    font-weight: 900;
+    color: #ef4444;
+    line-height: 1;
+  }
+  .stop-loss p { font-size: 12px; color: #fca5a5; margin-top: 4px; }
+
+  .checklist { list-style: none; padding: 0; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #1e2535;
+    font-size: 13px;
+    color: #94a3b8;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist .icon { flex-shrink: 0; font-size: 15px; }
+
+  .stage-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .stage-card {
+    background: #141720;
+    border-radius: 10px;
+    padding: 12px 10px;
+    text-align: center;
+  }
+  .stage-card .stage-title { font-size: 11px; font-weight: 700; margin-bottom: 8px; }
+  .stage-card p { font-size: 11px; color: #64748b; line-height: 1.5; }
+  .early .stage-title { color: #34d399; }
+  .mid .stage-title { color: #fbbf24; }
+  .late .stage-title { color: #f87171; }
+
+  .hand-table { width: 100%; border-collapse: collapse; }
+  .hand-table th {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #6b7280;
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid #1e2535;
+  }
+  .hand-table td {
+    font-size: 12px;
+    color: #94a3b8;
+    padding: 8px;
+    border-bottom: 1px solid #0f1117;
+  }
+  .hand-table tr:last-child td { border-bottom: none; }
+  .yes { color: #34d399 !important; font-weight: 600; }
+  .no { color: #f87171 !important; font-weight: 600; }
+
+  .mantra {
+    background: linear-gradient(135deg, #0f172a, #1e1b4b);
+    border: 1px solid #4f46e5;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #c4b5fd;
+    line-height: 1.8;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>♠ POKER MTT — GHI CHÚ THI ĐẤU</h1>
+  <p>Đọc trước khi ngồi vào bàn</p>
+</header>
+
+<nav>
+  <a href="#stoplist">🚫 Stop-Loss</a>
+  <a href="#preflop">Pre-flop</a>
+  <a href="#gaidoan">Giai đoạn</a>
+  <a href="#loilap">Lỗi lặp</a>
+  <a href="#postflop">Post-flop</a>
+  <a href="#tamly">Tâm lý</a>
+  <a href="#mantra">Mantra</a>
+</nav>
+
+<div class="container">
+
+  <!-- STOP LOSS -->
+  <section id="stoplist">
+    <div class="section-title">🚫 Stop-Loss — Không Negotiate</div>
+    <div class="stop-loss">
+      <div class="number">2</div>
+      <p>Buy-in tối đa / tour<br>Khi đủ số này → đứng dậy ngay, không thương lượng</p>
+    </div>
+    <div style="margin-top:10px;">
+      <div class="card red">
+        <div class="card-title">Dấu hiệu phải dừng ngay</div>
+        <ul>
+          <li>Vừa thua và đang muốn "gỡ lại"</li>
+          <li>Cảm thấy tức giận, mất bình tĩnh</li>
+          <li>Đang nghĩ đến tiền thay vì nghĩ đến hand</li>
+          <li>Mua lại lần 3 trong cùng 1 tour</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRE-FLOP -->
+  <section id="preflop">
+    <div class="section-title">♠ Pre-flop — Quy Tắc Cứng</div>
+
+    <div class="card purple">
+      <div class="card-title">Khi bị 3-bet: CHỈ có 2 lựa chọn</div>
+      <p>→ <strong style="color:#a78bfa">4-bet</strong> hoặc <strong style="color:#f87171">Fold</strong> — KHÔNG được call</p>
+    </div>
+
+    <div class="card blue">
+      <div class="card-title">AQ / AJ / AT gặp open → 3-bet ngay</div>
+      <p>Call ngang = bị set up mất full khi hit top pair. Đây là lỗi đã tốn tiền nhiều lần.</p>
+    </div>
+
+    <div style="margin-top: 12px;">
+      <table class="hand-table">
+        <thead>
+          <tr>
+            <th>Bài</th>
+            <th>Điều kiện</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>AA, KK, QQ, AK</td>
+            <td>Mọi lúc</td>
+            <td class="yes">3-bet / 4-bet</td>
+          </tr>
+          <tr>
+            <td>AQ, AJ, AT</td>
+            <td>Gặp open</td>
+            <td class="yes">3-bet</td>
+          </tr>
+          <tr>
+            <td>JJ, TT</td>
+            <td>>30bb</td>
+            <td class="yes">3-bet. D2 gặp 4-bet → Fold</td>
+          </tr>
+          <tr>
+            <td>Suited connector (76s–T9s)</td>
+            <td>Deep stack + position + pot odds tốt</td>
+            <td class="yes">Call open nhỏ</td>
+          </tr>
+          <tr>
+            <td>Suited connector</td>
+            <td>Bị 3-bet, OOP, &lt;30bb</td>
+            <td class="no">Fold</td>
+          </tr>
+          <tr>
+            <td>J7s, Q4s, 56s, T8s, J4</td>
+            <td>Bất kỳ khi bị 3-bet</td>
+            <td class="no">Fold ngay</td>
+          </tr>
+          <tr>
+            <td>KQ, KJ</td>
+            <td>Gặp all-in</td>
+            <td class="no">Không call all-in</td>
+          </tr>
+          <tr>
+            <td>Pair nhỏ (22–66)</td>
+            <td>Multiway, deep stack</td>
+            <td class="yes">Call để hit set</td>
+          </tr>
+          <tr>
+            <td>Pair nhỏ</td>
+            <td>Head-up</td>
+            <td class="no">Fold</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card yellow" style="margin-top:10px;">
+      <div class="card-title">Raise size không phụ thuộc vào bài</div>
+      <p>Raise đều nhau dù cầm AA hay 76s — không để lộ bài qua sizing.</p>
+    </div>
+  </section>
+
+  <!-- GIAI ĐOẠN -->
+  <section id="gaidoan">
+    <div class="section-title">⏱ Chơi Theo Giai Đoạn</div>
+
+    <div class="stage-grid">
+      <div class="stage-card early">
+        <div class="stage-title">ĐẦU GAME<br>Deep Stack</div>
+        <p>Chọn hand chắc. Tạo image. Build chip từ từ. Không phiêu lưu.</p>
+      </div>
+      <div class="stage-card mid">
+        <div class="stage-title">GIỮA GAME<br>30–50bb</div>
+        <p>Thu hẹp range. Bảo vệ chip. Chỉ play hand có equity rõ ràng.</p>
+      </div>
+      <div class="stage-card late">
+        <div class="stage-title">CUỐI / SHORT<br>&lt;25bb</div>
+        <p>Fold hoặc All-in. Không call 3-bet. Không bài hệ nhỏ.</p>
+      </div>
+    </div>
+
+    <div class="card green" style="margin-top:10px;">
+      <div class="card-title">Khi đang nhiều chip (trên AVG)</div>
+      <ul>
+        <li>Bully nhà ít chip — họ chưa chắc có bài</li>
+        <li>3-bet, 4-bet gây áp lực</li>
+        <li>KHÔNG tham gia multiway bằng bài hệ nhỏ</li>
+        <li>KHÔNG call 3-bet bằng bài yếu</li>
+      </ul>
+    </div>
+
+    <div class="card yellow">
+      <div class="card-title">Đầu ngày Day 2 — Quan trọng</div>
+      <p>Chip từ D1 là tài sản — không đốt trong 2 hand đầu. Chơi tight, chỉ commit với premium. JJ gặp 4-bet → Fold.</p>
+    </div>
+
+    <div class="card blue">
+      <div class="card-title">Bubble & Final Table</div>
+      <ul>
+        <li>Gần bubble: bảo toàn stack, không hero call</li>
+        <li>Final table: <strong style="color:#60a5fa">cất điện thoại, không nói chuyện</strong>, tập trung 100%</li>
+        <li>Đang nhiều chip cuối game: giữ chip, không lao lý</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- LỖI LẶP LẠI -->
+  <section id="loilap">
+    <div class="section-title">⚠️ Lỗi Lặp Lại — Nhớ Tránh</div>
+
+    <div class="card red">
+      <div class="card-title">#1 — Call 3-bet bằng bài yếu khi deep stack</div>
+      <p>56s, J7s, Q4s, T8s, J4, 94o... khi bị 3-bet = FOLD. Lỗi này chiếm phần lớn tổng lỗ.</p>
+    </div>
+
+    <div class="card red">
+      <div class="card-title">#2 — Tilt → mua lại không kiểm soát</div>
+      <p>Vừa thua không có nghĩa là phải gỡ ngay. Stop-loss = 2 buy-in. Hết.</p>
+    </div>
+
+    <div class="card red">
+      <div class="card-title">#3 — Bluff không có kế hoạch</div>
+      <p>Trước khi bluff: "Tôi represent hand gì? Villain có thể fold không?" Không trả lời được → check/fold.</p>
+    </div>
+
+    <div class="card red">
+      <div class="card-title">#4 — Call all-in bằng bài flip (không dẫn)</div>
+      <p>KJ, KQ, K10, 57, 89 → KHÔNG call all-in. Chỉ call khi bài rõ ràng dẫn trước.</p>
+    </div>
+
+    <div class="card red">
+      <div class="card-title">#5 — AQ/AJ call ngang thay vì 3-bet</div>
+      <p>Dễ bị set up mất full khi hit top pair. Luôn 3-bet AQ/AJ/AT.</p>
+    </div>
+  </section>
+
+  <!-- POST-FLOP -->
+  <section id="postflop">
+    <div class="section-title">🃏 Post-flop — Cách Chơi</div>
+
+    <div class="rule-box">
+      <div class="label">Khi hit Top Pair</div>
+      <p>Bet flop để lấy thông tin. Control pot (bet 1.8–2bb). Không over-bet làm pot quá to không cần thiết.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="label">Khi có Two Pair</div>
+      <p>Raise ngay ở flop để bảo vệ bài. Chấp nhận variance, không lẽo đẽo call từng street.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="label">Khi có Nuts / Thùng mạnh</div>
+      <p>Flop: bet nhỏ/check. Turn: bet vừa. River: bet lớn value. Không cần check-trap — đối thủ vẫn call vì không tin ngay.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="label">Khi bị bet over-pot ở river</div>
+      <p>Thường là value betting nuts. Không bắt bluff trừ khi có read rất rõ ràng.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="label">Khi có AA / bài premium</div>
+      <p>Kiểm tra sizing trước khi bet. Flop: bet lùi hoặc check để control pot. Đừng bet over-pot rồi bị raise mắc kẹt.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="label">Multiway pot</div>
+      <p>Không defend bằng bài hệ nhỏ (J4, J7s, K2...) khi có từ 2 đối thủ trở lên. Head-up thì có thể xem xét.</p>
+    </div>
+  </section>
+
+  <!-- TÂM LÝ -->
+  <section id="tamly">
+    <div class="section-title">🧠 Tâm Lý Thi Đấu</div>
+
+    <div class="card purple">
+      <div class="card-title">3 trạng thái stack — cách ứng xử</div>
+      <ul>
+        <li><strong style="color:#f87171">Ít chip:</strong> Chờ bài to → all-in 1 ván. All-in vào nhà cũng ít chip.</li>
+        <li><strong style="color:#fbbf24">Chip giữa:</strong> Đánh chắc, không lao lý. Có thể bluff vào nhà này.</li>
+        <li><strong style="color:#34d399">Nhiều chip:</strong> Bully nhà ít chip. 3-bet, 4-bet gây áp lực liên tục.</li>
+      </ul>
+    </div>
+
+    <div class="card green">
+      <div class="card-title">Checklist trước mỗi hand</div>
+      <ul class="checklist" style="padding:0;">
+        <li><span class="icon">📍</span> Vị trí của tôi? (Position)</li>
+        <li><span class="icon">📊</span> Stack tôi bao nhiêu bb?</li>
+        <li><span class="icon">🃏</span> Bài tôi có đủ điều kiện chơi không?</li>
+        <li><span class="icon">🎯</span> Kế hoạch nếu bị 3-bet là gì?</li>
+        <li><span class="icon">🧘</span> Tâm lý tôi đang ổn định không?</li>
+      </ul>
+    </div>
+
+    <div class="card yellow">
+      <div class="card-title">Nhắc nhở core</div>
+      <p>Mỗi hand là độc lập. Kết quả hand trước không ảnh hưởng đến hand tiếp theo. Đừng để thua 1 hand biến thành thua cả session.</p>
+    </div>
+  </section>
+
+  <!-- MANTRA -->
+  <section id="mantra">
+    <div class="section-title">💜 Mantra</div>
+    <div class="mantra">
+      "Những lần vào sâu đa phần là do<br>
+      <strong>bỏ bài không call cố,<br>
+      đánh chắc, chờ hand tốt."</strong><br><br>
+      <span style="font-size:12px; color:#7c3aed;">— Chính mình viết, chính mình nhớ</span>
+    </div>
+  </section>
+
+  <div style="height: 32px;"></div>
+</div>
+
+</body>
+</html>
